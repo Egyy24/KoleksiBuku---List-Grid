@@ -53,7 +53,7 @@ fun KoleksiBuku() {
             onClick = { bukuGrid = !bukuGrid },
             modifier = Modifier.align(Alignment.CenterHorizontally)
         ) {
-            Text(if (bukuGrid) "List" else "Grid")
+            Text(if (bukuGrid) "Grid" else "List")
         }
 
         Spacer(modifier = Modifier.height(10.dp))
