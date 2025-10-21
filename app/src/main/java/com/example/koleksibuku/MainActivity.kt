@@ -15,9 +15,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.example.koleksibuku.ui.theme.KoleksiBukuTheme
 
 class MainActivity : ComponentActivity() {
@@ -119,7 +117,11 @@ fun GridBuku(bukuList: List<Buku>) {
                         contentDescription = buku.judul
                     )
                     Spacer(modifier = Modifier.height(6.dp))
-                    Text(buku.judul, fontWeight = FontWeight.Bold, fontSize = 14.sp)
+                    Column{
+                        Text(buku.judul)
+                        Text(buku.penulis)
+                    }
+
                 }
             }
         }
