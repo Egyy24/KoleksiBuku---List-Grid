@@ -36,6 +36,7 @@ data class Buku(
     val penulis: String,
     val gambar: Int
 )
+
 val daftarBuku = listOf(
     Buku("Laut Bercerita", "Leila S. Chudori", R.drawable.buku1),
     Buku("Almond", "Shon Won-Pyung", R.drawable.buku2),
@@ -71,20 +72,20 @@ fun KoleksiBuku() {
 fun ListBuku(bukuList: List<Buku>) {
     LazyColumn {
         items(bukuList) { buku ->
-            Surface(
+            Card(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(6.dp)
+                    .padding(8.dp)
             ) {
                 Row(
-                    modifier = Modifier.padding(10.dp),
+                    modifier = Modifier.padding(16.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Image(
                         painter = painterResource(id = buku.gambar),
                         contentDescription = buku.judul
                     )
-                    Spacer(modifier = Modifier.width(10.dp))
+                    Spacer(modifier = Modifier.width(16.dp))
                     Column {
                         Text(buku.judul)
                         Text(buku.penulis)
@@ -95,33 +96,31 @@ fun ListBuku(bukuList: List<Buku>) {
     }
 }
 
-//Grid
+// Grid
 @Composable
 fun GridBuku(bukuList: List<Buku>) {
     LazyVerticalGrid(
-        columns = GridCells.Fixed(2),
-        modifier = Modifier.padding(6.dp)
+        columns = GridCells.Fixed(2)
     ) {
         items(bukuList) { buku ->
-            Surface(
+            Card(
                 modifier = Modifier
-                    .padding(6.dp)
+                    .padding(8.dp)
                     .fillMaxWidth()
             ) {
                 Column(
-                    modifier = Modifier.padding(8.dp),
+                    modifier = Modifier.padding(16.dp),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     Image(
                         painter = painterResource(id = buku.gambar),
                         contentDescription = buku.judul
                     )
-                    Spacer(modifier = Modifier.height(6.dp))
+                    Spacer(modifier = Modifier.height(8.dp))
                     Column{
                         Text(buku.judul)
                         Text(buku.penulis)
                     }
-
                 }
             }
         }
